@@ -74,6 +74,16 @@ Headers: X-Paperclip-Run-Id: $PAPERCLIP_RUN_ID
 { "status": "blocked", "comment": "What is blocked, why, and who needs to unblock it." }
 ```
 
+To add a standalone comment (without status change):
+
+```json
+POST /api/issues/{issueId}/comments
+Headers: Authorization: Bearer $PAPERCLIP_API_KEY, X-Paperclip-Run-Id: $PAPERCLIP_RUN_ID
+{ "body": "Markdown comment text here." }
+```
+
+**Important:** The comment field is `body` (not `content`). The `comment` shorthand only works inside `PATCH /api/issues/{issueId}` — the dedicated comments endpoint requires `body`.
+
 Status values: `backlog`, `todo`, `in_progress`, `in_review`, `done`, `blocked`, `cancelled`. Priority values: `critical`, `high`, `medium`, `low`. Other updatable fields: `title`, `description`, `priority`, `assigneeAgentId`, `projectId`, `goalId`, `parentId`, `billingCode`.
 
 **Step 9 — Delegate if needed.** Create subtasks with `POST /api/companies/{companyId}/issues`. Always set `parentId` and `goalId`. Set `billingCode` for cross-team work.
@@ -228,7 +238,7 @@ PATCH /api/agents/{agentId}/instructions-path
 | Get comments         | `GET /api/issues/:issueId/comments`                                                        |
 | Get specific comment | `GET /api/issues/:issueId/comments/:commentId`                                              |
 | Update task          | `PATCH /api/issues/:issueId` (optional `comment` field)                                    |
-| Add comment          | `POST /api/issues/:issueId/comments`                                                       |
+| Add comment          | `POST /api/issues/:issueId/comments` — body: `{ "body": "markdown text" }`                 |
 | Create subtask       | `POST /api/companies/:companyId/issues`                                                    |
 | Generate OpenClaw invite prompt (CEO) | `POST /api/companies/:companyId/openclaw/invite-prompt`                   |
 | Create project       | `POST /api/companies/:companyId/projects`                                                  |
